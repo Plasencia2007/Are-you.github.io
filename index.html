@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>I Love You Xiomara ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Poppins:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0a0015 0%, #1a0a2e 50%, #0a0015 100%);
+      overflow: hidden;
+      height: 100vh;
+      position: relative;
+      font-family: 'Playfair Display', serif;
+    }
+
+    #estrellas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .estrella {
+      position: absolute;
+      background-color: #fff;
+      border-radius: 50%;
+      opacity: 0;
+      animation: caer linear forwards;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+    }
+
+    @keyframes caer {
+      0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5);
+      }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% {
+        opacity: 0;
+        transform: translateY(100vh) scale(1);
+      }
+    }
+
+    /* CUENTA REGRESIVA */
+    #countdown {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 100;
+      opacity: 0;
+    }
+
+    .numero-countdown {
+      font-size: 200px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #fff 0%, #ffd700 50%, #ff69b4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 80px rgba(255, 215, 0, 0.8);
+      filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.6));
+      animation: pulsoCountdown 1s ease-in-out forwards;
+    }
+
+    @keyframes pulsoCountdown {
+      0% {
+        opacity: 0;
+        transform: scale(0.3);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.2);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+    }
+
+    /* PALABRAS */
+    .palabra-container {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      opacity: 0;
+      text-align: center;
+    }
+
+    .palabra-container.you {
+      animation: 
+        entradaPalabra 1.5s ease-out 4s forwards,
+        salidaPalabra 1s ease-in 7s forwards;
+    }
+
+    .palabra-container.are {
+      animation: 
+        entradaPalabra 1.5s ease-out 8s forwards,
+        salidaPalabra 1s ease-in 11s forwards;
+    }
+
+    .palabra-container.my {
+      animation: 
+        entradaPalabra 1.5s ease-out 12s forwards,
+        salidaPalabra 1s ease-in 15s forwards;
+    }
+
+    .palabra-container.love {
+      animation: 
+        entradaPalabra 1.5s ease-out 16s forwards,
+        salidaPalabra 1.5s ease-in 19s forwards;
+    }
+
+    @keyframes entradaPalabra {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -30%) scale(0.5);
+        filter: blur(30px);
+      }
+      60% {
+        transform: translate(-50%, -55%) scale(1.1);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes salidaPalabra {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, 30%) scale(0.8);
+        filter: blur(25px);
+      }
+    }
+
+    .texto-palabra {
+      font-size: 120px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #fff 0%, #ffd700 30%, #ff69b4 60%, #fff 100%);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: animarGradiente 3s ease-in-out infinite;
+      letter-spacing: 15px;
+      filter: drop-shadow(0 10px 20px rgba(255, 215, 0, 0.4));
+    }
+
+    @keyframes animarGradiente {
+      0%, 100% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    .palabra-container::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, transparent 60%);
+      transform: translate(-50%, -50%);
+      animation: pulsarResplandor 2.5s ease-in-out infinite;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    @keyframes pulsarResplandor {
+      0%, 100% {
+        opacity: 0.4;
+        transform: translate(-50%, -50%) scale(1);
+      }
+      50% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1.4);
+      }
+    }
+
+    /* CORAZÓN GIGANTE */
+    #corazon-container {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 50;
+      opacity: 0;
+      animation: aparecerCorazon 2s ease-out 21s forwards;
+    }
+
+    @keyframes aparecerCorazon {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0);
+        filter: blur(30px);
+      }
+      60% {
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    .corazon-emoji {
+      position: absolute;
+      font-size: 25px;
+      opacity: 0;
+      animation: aparecerCorazonEmoji 0.8s ease-out forwards;
+      filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.8));
+    }
+
+    @keyframes aparecerCorazonEmoji {
+      0% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+      }
+      60% {
+        transform: scale(1.3) rotate(10deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    /* TEXTO DENTRO DEL CORAZÓN */
+    #texto-corazon {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      opacity: 0;
+      animation: aparecerTextoCorazon 1.5s ease-out 23s forwards;
+      z-index: 51;
+    }
+
+    @keyframes aparecerTextoCorazon {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+        filter: blur(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    #texto-corazon .linea1 {
+      font-size: 50px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #fff 0%, #ff69b4 50%, #fff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 8px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.8));
+      animation: brillarTexto 2s ease-in-out infinite;
+    }
+
+    #texto-corazon .linea2 {
+      font-size: 70px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ffd700 0%, #ff69b4 50%, #ffd700 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 10px;
+      filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.9));
+      animation: brillarTexto 2s ease-in-out infinite 0.5s;
+    }
+
+    @keyframes brillarTexto {
+      0%, 100% {
+        filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.6));
+      }
+      50% {
+        filter: drop-shadow(0 0 40px rgba(255, 215, 0, 1));
+      }
+    }
+
+    /* EXPLOSIÓN DE PARTÍCULAS FINAL */
+    .particula-final {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: radial-gradient(circle, #fff, #ffd700);
+      border-radius: 50%;
+      opacity: 0;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 1);
+      animation: explotarFinal 3s ease-out forwards;
+    }
+
+    @keyframes explotarFinal {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0);
+      }
+      50% {
+        opacity: 1;
+        transform: translate(var(--tx), var(--ty)) scale(2);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(var(--tx) * 1.5), calc(var(--ty) * 1.5)) scale(0);
+      }
+    }
+
+    /* CORAZONES FLOTANTES */
+    .corazon-flotante {
+      position: absolute;
+      font-size: 30px;
+      opacity: 0;
+      animation: flotarCorazon 8s ease-in-out infinite;
+      z-index: 2;
+      filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.8));
+    }
+
+    @keyframes flotarCorazon {
+      0% {
+        opacity: 0;
+        transform: translateY(100vh) scale(0) rotate(0deg);
+      }
+      10% { opacity: 0.7; }
+      90% { opacity: 0.7; }
+      100% {
+        opacity: 0;
+        transform: translateY(-100px) scale(1.8) rotate(360deg);
+      }
+    }
+
+    /* Botón de música */
+    #musicToggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+      background: linear-gradient(135deg, #ff69b4, #ffd700);
+      border: none;
+      padding: 15px 25px;
+      border-radius: 30px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(255, 105, 180, 0.5);
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    #musicToggle:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 30px rgba(255, 105, 180, 0.8);
+    }
+
+    @keyframes pulso {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 5px 20px rgba(255, 105, 180, 0.5);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 8px 30px rgba(255, 215, 0, 0.8);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .numero-countdown {
+        font-size: 120px;
+      }
+      .texto-palabra {
+        font-size: 70px;
+        letter-spacing: 8px;
+      }
+      .corazon-emoji {
+        font-size: 18px;
+      }
+      #texto-corazon .linea1 {
+        font-size: 35px;
+      }
+      #texto-corazon .linea2 {
+        font-size: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="estrellas"></div>
+
+  <!-- CUENTA REGRESIVA -->
+  <div id="countdown"></div>
+
+  <!-- YOU ARE MY LOVE -->
+  <div class="palabra-container you">
+    <div class="texto-palabra">YOU</div>
+  </div>
+
+  <div class="palabra-container are">
+    <div class="texto-palabra">ARE</div>
+  </div>
+
+  <div class="palabra-container my">
+    <div class="texto-palabra">MY</div>
+  </div>
+
+  <div class="palabra-container love">
+    <div class="texto-palabra">LIFE</div>
+  </div>
+
+  <!-- CORAZÓN GIGANTE -->
+  <div id="corazon-container"></div>
+
+  <!-- TEXTO DENTRO DEL CORAZÓN -->
+  <div id="texto-corazon">
+    <div class="linea1">TE AMO</div>
+    <div class="linea2">MI XIO</div>
+  </div>
+
+  <!-- BOTÓN DE MÚSICA -->
+  <button id="musicToggle">▶️ Iniciar Música</button>
+
+  <!-- AUDIO: A Dónde Vamos - Morat -->
+  <audio id="backgroundMusic" loop autoplay>
+    <source src="Morat - A Dónde Vamos (Video Oficial) - MoratVEVO.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // --- SISTEMA DE MÚSICA ---
+    const music = document.getElementById('backgroundMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    let musicPlaying = true;
+
+    // Intentar reproducir automáticamente
+    setTimeout(() => {
+      music.play().then(() => {
+        musicPlaying = true;
+        musicToggle.textContent = '🔊 Música ON';
+        musicToggle.style.animation = 'none';
+      }).catch((error) => {
+        // Si el navegador bloquea autoplay, mostrar con pulso
+        console.log('Autoplay bloqueado, click en el botón para iniciar');
+        musicPlaying = false;
+        musicToggle.textContent = '▶️ Click para Música';
+        musicToggle.style.animation = 'pulso 1.5s ease-in-out infinite';
+      });
+    }, 100);
+
+    musicToggle.addEventListener('click', () => {
+      if (musicPlaying) {
+        music.pause();
+        musicToggle.textContent = '▶️ Iniciar Música';
+        musicToggle.style.animation = 'none';
+        musicPlaying = false;
+      } else {
+        music.play();
+        musicToggle.textContent = '🔊 Música ON';
+        musicToggle.style.animation = 'none';
+        musicPlaying = true;
+      }
+    });
+
+    // --- ESTRELLAS CAYENDO ---
+    const contenedorEstrellas = document.getElementById('estrellas');
+    let anchoVentana = window.innerWidth;
+    let altoVentana = window.innerHeight;
+
+    function crearEstrella() {
+      const estrella = document.createElement('div');
+      estrella.classList.add('estrella');
+
+      const x = Math.random() * anchoVentana;
+      const size = 2 + Math.random() * 5;
+      
+      estrella.style.width = `${size}px`;
+      estrella.style.height = `${size}px`;
+      estrella.style.left = `${x}px`;
+      estrella.style.top = `-20px`;
+      estrella.style.animationDuration = `${5000 + Math.random() * 3000}ms`;
+
+      contenedorEstrellas.appendChild(estrella);
+      setTimeout(() => estrella.remove(), 8000);
+    }
+
+    setInterval(crearEstrella, 120);
+
+    // --- CORAZONES FLOTANTES ---
+    function crearCorazonFlotante() {
+      const corazon = document.createElement('div');
+      corazon.classList.add('corazon-flotante');
+      corazon.textContent = ['💖', '💕', '💗', '❤️'][Math.floor(Math.random() * 4)];
+      corazon.style.left = `${Math.random() * anchoVentana}px`;
+      corazon.style.animationDelay = `${Math.random() * 3}s`;
+      corazon.style.animationDuration = `${6 + Math.random() * 4}s`;
+      contenedorEstrellas.appendChild(corazon);
+
+      setTimeout(() => corazon.remove(), 12000);
+    }
+
+    setInterval(crearCorazonFlotante, 1000);
+
+    window.addEventListener('resize', () => {
+      anchoVentana = window.innerWidth;
+      altoVentana = window.innerHeight;
+    });
+
+    // --- CUENTA REGRESIVA 3, 2, 1 ---
+    const countdown = document.getElementById('countdown');
+    
+    setTimeout(() => {
+      countdown.style.opacity = '1';
+      
+      // Mostrar 3
+      setTimeout(() => {
+        const numero3 = document.createElement('div');
+        numero3.classList.add('numero-countdown');
+        numero3.textContent = '3';
+        countdown.innerHTML = '';
+        countdown.appendChild(numero3);
+      }, 0);
+      
+      // Mostrar 2
+      setTimeout(() => {
+        const numero2 = document.createElement('div');
+        numero2.classList.add('numero-countdown');
+        numero2.textContent = '2';
+        countdown.innerHTML = '';
+        countdown.appendChild(numero2);
+      }, 1000);
+      
+      // Mostrar 1
+      setTimeout(() => {
+        const numero1 = document.createElement('div');
+        numero1.classList.add('numero-countdown');
+        numero1.textContent = '1';
+        countdown.innerHTML = '';
+        countdown.appendChild(numero1);
+      }, 2000);
+      
+      // Ocultar countdown
+      setTimeout(() => {
+        countdown.style.opacity = '0';
+      }, 3000);
+    }, 500);
+
+    // --- CREAR CORAZÓN DE CORAZONES ---
+    setTimeout(() => {
+      const container = document.getElementById('corazon-container');
+      
+      // Puntos del corazón usando la ecuación paramétrica
+      const puntos = [];
+      const numPuntos = 150;
+      
+      for (let i = 0; i < numPuntos; i++) {
+        const t = (i / numPuntos) * Math.PI * 2;
+        const scale = 15;
+        
+        // Ecuación del corazón
+        const x = scale * 16 * Math.pow(Math.sin(t), 3);
+        const y = -scale * (13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+        
+        puntos.push({ x, y });
+      }
+      
+      // Crear corazones en cada punto
+      puntos.forEach((punto, index) => {
+        const corazon = document.createElement('div');
+        corazon.classList.add('corazon-emoji');
+        corazon.textContent = ['❤️', '💕', '💖', '💗'][index % 4];
+        corazon.style.left = `${punto.x}px`;
+        corazon.style.top = `${punto.y}px`;
+        corazon.style.animationDelay = `${index * 0.01}s`;
+        
+        container.appendChild(corazon);
+      });
+    }, 100);
+
+    // --- EXPLOSIÓN DE PARTÍCULAS FINAL ---
+    setTimeout(() => {
+      for (let i = 0; i < 100; i++) {
+        const particula = document.createElement('div');
+        particula.classList.add('particula-final');
+        
+        const angulo = (Math.PI * 2 * i) / 100;
+        const distancia = 200 + Math.random() * 400;
+        const tx = Math.cos(angulo) * distancia;
+        const ty = Math.sin(angulo) * distancia;
+        
+        particula.style.setProperty('--tx', `${tx}px`);
+        particula.style.setProperty('--ty', `${ty}px`);
+        particula.style.left = '50%';
+        particula.style.top = '50%';
+        particula.style.animationDelay = `${i * 0.02}s`;
+        
+        document.body.appendChild(particula);
+        
+        setTimeout(() => particula.remove(), 5000);
+      }
+    }, 23000);
+  </script>
+</body>
+</html>
